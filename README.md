@@ -1,22 +1,42 @@
 # MVP — Análise Exploratória e Pré-processamento de Dados
 
-## Sobre o projeto
+## Informações do projeto
 
-Este projeto foi desenvolvido como um MVP de Análise
-de Dados e Boas Práticas.
+**Título:** Análise Exploratória e Pré-processamento de Dados de Vendas no Comércio Eletrônico
 
-O objetivo é realizar uma análise exploratória e
-preparar dados transacionais de comércio eletrônico
-para apoiar análises comerciais.
+**Autor:** Matheus Nascimento
 
-O trabalho contempla investigação da qualidade dos
-dados, estatísticas descritivas, visualizações,
-comparação de alternativas e decisões de
-pré-processamento.
+**Matrícula:** 4052026000403
 
-Não são treinados modelos de aprendizado de máquina.
+**Versão:** 1.0 — 20/12/2026
 
-## Dataset
+**Google Colab:** https://colab.research.google.com/drive/19UdSnijEQ3Ubrh5pX7GgMherofLIc5ab?usp=sharing
+
+**Repositório GitHub:** https://github.com/vmatheus403/mvp-analise-dados-online-retail
+
+## 1. Sobre o projeto
+
+Este projeto foi desenvolvido como um MVP da disciplina
+Análise de Dados e Boas Práticas.
+
+O objetivo é realizar uma análise exploratória e preparar
+dados transacionais de comércio eletrônico para apoiar
+análises comerciais.
+
+O trabalho contempla:
+
+- Investigação da qualidade dos dados.
+- Estatísticas descritivas.
+- Visualizações e análise de distribuições.
+- Identificação de cancelamentos e movimentações administrativas.
+- Comparação de alternativas de pré-processamento.
+- Documentação das decisões D1, D2 e D3.
+- Validação dos dados preparados.
+
+O projeto possui caráter descritivo e não contempla
+treinamento de modelos de aprendizado de máquina.
+
+## 2. Dataset
 
 **Nome:** Online Retail
 
@@ -28,79 +48,143 @@ Não são treinados modelos de aprendizado de máquina.
 
 **Variáveis originais:** 8
 
-Fonte oficial:
+**Fonte oficial:**
 https://archive.ics.uci.edu/dataset/352/online+retail
 
-## Perguntas investigadas
+**DOI:**
+https://doi.org/10.24432/C5BW33
 
-- H1: Como o valor das vendas varia ao longo dos meses?
-- H2: Como o valor das vendas está distribuído entre os países?
-- H3: Qual é o impacto dos cancelamentos e registros inconsistentes?
+**Arquivo utilizado:**
+`online_retail.csv.gz`
 
-## Tecnologias utilizadas
+O dataset foi disponibilizado no repositório em formato
+CSV compactado com gzip.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
+O carregamento é realizado diretamente pelo GitHub,
+sem necessidade de credenciais ou arquivos locais.
+
+## 3. Perguntas investigadas
+
+**H1:** Como o valor das vendas varia ao longo dos meses?
+
+**H2:** Como o valor das vendas está distribuído entre os países?
+
+**H3:** Qual é o impacto dos cancelamentos e registros inconsistentes?
+
+## 4. Tecnologias utilizadas
+
+O projeto utiliza:
+
+- Python 3.13.18
+- Pandas 2.2.3
+- NumPy 2.4.6
+- Matplotlib 3.10.0
+- Seaborn 0.13.2
 - Google Colab
 
-As versões utilizadas estão registradas no notebook.
+As versões das bibliotecas também são registradas
+durante a execução do notebook.
 
-## Estrutura do repositório
+## 5. Estrutura do repositório
 
-- `Template_MVP_Revisado.ipynb`: notebook principal.
-- `online_retail.csv.gz`: dataset original em CSV compactado.
+- `MVP_Analise_Dados_Online_Retail.ipynb`: notebook principal.
+- `online_retail.csv.gz`: dataset original compactado.
 - `README.md`: documentação do projeto.
 
-## Como executar
+## 6. Como executar
 
-1. Abra o notebook `Template_MVP_Revisado.ipynb` no Google Colab.
-2. Execute as células na ordem apresentada.
-3. O dataset será carregado automaticamente do GitHub.
-4. Não é necessário baixar arquivos manualmente.
-5. As análises, tabelas e visualizações serão geradas durante a execução.
+1. Acesse o notebook pelo link do Google Colab.
+2. Abra o ambiente de execução.
+3. Selecione a opção para reiniciar a sessão e executar tudo.
+4. Aguarde a execução das células.
+5. O dataset será carregado automaticamente do GitHub.
+6. As tabelas, estatísticas e visualizações serão geradas.
 
-## Pré-processamento
+Não é necessário baixar o dataset manualmente.
 
-Foram documentadas três decisões principais:
+O notebook foi desenvolvido para executar as células
+sequencialmente, utilizando os dados disponíveis
+no repositório público.
 
-**D1:** Seleção das operações positivas de mercadorias,
-considerando cancelamentos e códigos administrativos.
+## 7. Análise exploratória
 
-**D2:** Manutenção de registros duplicados, diante da
-ausência de evidências suficientes para removê-los.
+A análise contempla:
 
-**D3:** Manutenção de valores extremos, após comparação
-do impacto de sua exclusão pelo método IQR.
+- Dimensões e tipos das variáveis.
+- Valores ausentes.
+- Registros duplicados.
+- Quantidades e preços não positivos.
+- Cancelamentos.
+- Valores extremos.
+- Estatísticas descritivas.
+- Distribuição geográfica.
+- Evolução mensal das operações.
 
-## Resultado da preparação
+## 8. Pré-processamento e decisões
+
+Foram documentadas três decisões principais.
+
+### D1 — Tratamento de cancelamentos e movimentações administrativas
+
+Foi selecionada uma versão analítica contendo
+operações positivas, com exclusão de cancelamentos
+identificados e códigos administrativos selecionados.
+
+### D2 — Tratamento de registros duplicados
+
+Os registros duplicados foram preservados na versão
+principal devido à ausência de evidências suficientes
+para classificá-los como erros.
+
+### D3 — Avaliação dos valores extremos
+
+Os valores extremos foram preservados após comparação
+com uma alternativa baseada na exclusão pelo método IQR.
+
+A remoção automática dos extremos provocaria uma
+redução expressiva no valor total analisado.
+
+## 9. Resultado da preparação
 
 A versão principal preparada contém:
 
-- 527.793 registros.
-- 11 variáveis na validação final.
-- Valor total de operações positivas selecionadas:
-  £10.272.121,42.
+- **527.793 registros.**
+- **11 variáveis na validação final.**
+- **Valor total de operações positivas selecionadas:
+  £10.272.121,42.**
 
-Esse valor não representa o faturamento líquido da empresa.
+Esse valor não representa o faturamento líquido da empresa,
+pois cancelamentos e determinadas movimentações
+administrativas foram excluídos.
 
-## Limitações
+## 10. Limitações
+
+As principais limitações são:
 
 - Dados referentes a uma única empresa.
 - Período histórico limitado.
 - Dezembro de 2011 incompleto.
 - Ausências na identificação de clientes.
 - Classificação de movimentações baseada nas informações disponíveis.
+- Possibilidade de duplicidades legítimas.
+- Influência de valores extremos nos indicadores.
 
-## Autor
-
-Matheus Nascimento
-
-## Referência
+## 11. Referências
 
 CHEN, Daqing. Online Retail.
 UCI Machine Learning Repository, 2015.
 
 https://doi.org/10.24432/C5BW33
+
+Documentação das bibliotecas:
+
+- https://pandas.pydata.org/docs/
+- https://numpy.org/doc/
+- https://matplotlib.org/stable/
+- https://seaborn.pydata.org/
+
+## 12. Autor
+
+**Matheus Nascimento**
+
+MVP — Análise de Dados e Boas Práticas.
